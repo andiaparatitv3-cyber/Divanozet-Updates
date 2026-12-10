@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divanozët Browser – Android TV APK</title>
+<meta name="description" content="Divanozet Browser for Android TV, Google TV and Android. Download the official APK by A. Nika.">
+<meta name="robots" content="index, follow">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#05070c;
+ color:#fff;
+ text-align:center;
+}
+header{
+ padding:25px;
+ border-bottom:1px solid #172c48;
+ color:#49bfff;
+ font-size:24px;
+}
+.hero{
+ padding:65px 20px;
+ background:radial-gradient(ellipse at center,#102c50,#05070c 70%);
+}
+.logo{
+ width:130px;
+ border-radius:28px;
+ box-shadow:0 0 35px #008cff66;
+}
+h1{
+ font-size:clamp(42px,8vw,80px);
+ margin:25px 0 10px;
+ letter-spacing:-2px;
+}
+h2{color:#49bfff}
+p{color:#b8c4d5;line-height:1.7}
+.version{
+ display:inline-block;
+ border:1px solid #245b85;
+ border-radius:30px;
+ padding:8px 20px;
+ color:#49bfff;
+}
+.download{
+ display:inline-block;
+ margin:25px 0;
+ padding:19px 38px;
+ background:#087de5;
+ color:white;
+ text-decoration:none;
+ font-weight:bold;
+ border-radius:14px;
+ box-shadow:0 0 25px #087de555;
+}
+.features{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:18px;
+ max-width:1000px;
+ margin:35px auto;
+ padding:20px;
+}
+.feature{
+ background:#0d1420;
+ border:1px solid #172c48;
+ border-radius:18px;
+ padding:25px 15px;
+}
+.feature span{font-size:32px}
+footer{
+ padding:35px 20px;
+ border-top:1px solid #172c48;
+ color:#8492a6;
+}
+a{color:#49bfff}
+</style>
+</head>
+<body>
+<header>DIVANOZËT BROWSER</header>
+
+<section class="hero">
+<img class="logo" src="logo.png" alt="Divanozet" onerror="this.style.display='none'">
+<h1>Divanozët</h1>
+<h2>Your TV. Your Browser.</h2>
+<p>Android TV • Google TV • Android</p>
+<div class="version" id="version">V2.9</div>
+<br>
+<a class="download" id="download"
+href="https://github.com/andiaparatitv3-cyber/Divanozet-Updates/releases/latest">
+⬇ Download APK
+</a>
+<p>Free download • Official release</p>
+<p>Browser i krijuar për televizorin tuaj.</p>
+</section>
+
+<h2>Features / Funksionet</h2>
+
+<section class="features">
+<div class="feature">
+<span>📺</span>
+<h3>TV Browser</h3>
+<p>Designed for Android TV.</p>
+</div>
+<div class="feature">
+<span>🛡️</span>
+<h3>AdBlock</h3>
+<p>Ad and popup blocking.</p>
+</div>
+<div class="feature">
+<span>🖱️</span>
+<h3>Remote Mouse</h3>
+<p>Navigate with your remote control.</p>
+</div>
+<div class="feature">
+<span>⏭️</span>
+<h3>Auto Next</h3>
+<p>Automatic next episode. Beta testing.</p>
+</div>
+<div class="feature">
+<span>🔄</span>
+<h3>Auto Update</h3>
+<p>Application updates. Beta testing.</p>
+</div>
+<div class="feature">
+<span>🌙</span>
+<h3>Dark Mode</h3>
+<p>Comfortable browsing on TV.</p>
+</div>
+</section>
+
+<footer>
+<p>Created by A. Nika</p>
+<p>© 2026 Divanozët Browser</p>
+<a href="https://github.com/andiaparatitv3-cyber/Divanozet-Updates/releases">
+All releases
+</a>
+</footer>
+
+<script>
+fetch('https://api.github.com/repos/andiaparatitv3-cyber/Divanozet-Updates/releases/latest')
+.then(r=>{
+ if(!r.ok) throw new Error('Unavailable');
+ return r.json();
+})
+.then(data=>{
+ document.getElementById('version').textContent=data.tag_name;
+ const apk=data.assets.find(a=>a.name.endsWith('.apk'));
+ if(apk){
+ document.getElementById('download').href=apk.browser_download_url;
+ }
+})
+.catch(()=>{});
+</script>
+</body>
+</html>
